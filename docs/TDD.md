@@ -74,13 +74,14 @@ Las versiones instaladas concretas quedan fijadas en `package-lock.json`; `packa
 
 ## 6. Arquitectura implementada
 
-El punto de entrada `/` se resuelve en `src/app/page.tsx`. Next.js renderiza el Server Component; `src/app/layout.tsx` establece el documento español, los metadatos, el viewport y los estilos globales. La landing obtiene su nombre y descripción de `site-config.ts`. Tailwind procesa `globals.css` durante el build.
+El punto de entrada `/` se resuelve en `src/app/page.tsx`. Next.js renderiza el Server Component; `src/app/layout.tsx` establece el documento español, los metadatos, el viewport y los estilos globales. `site-config.ts` define el nombre utilizado por la landing y los metadatos, así como la descripción de los metadatos. Tailwind procesa `globals.css` durante el build.
 
 ```mermaid
 flowchart TD
     Browser[ navegador ] --> AppRouter[Next.js App Router]
     AppRouter --> Layout[src/app/layout.tsx]
     Layout --> Page[src/app/page.tsx]
+    Layout --> Config[src/app/site-config.ts]
     Page --> Config[src/app/site-config.ts]
     Layout --> Styles[src/app/globals.css]
     Page --> HTML[HTML renderizado]
@@ -141,7 +142,7 @@ La starter no implementa logging propio ni integra proveedores de telemetría. C
 
 ## 13. Testing
 
-Vitest ejecuta los tests con jsdom; React Testing Library renderiza el componente. Los casos actuales comprueban que la landing se muestra, comunica su nombre y propósito de forma accesible y no realiza solicitudes externas para renderizar.
+Vitest ejecuta los tests con jsdom; React Testing Library renderiza el componente. Los casos actuales comprueban que la landing se muestra, comunica su nombre y propósito de forma accesible y no invoca `fetch` durante el renderizado.
 
 Los tests deben proteger resultados observables y requisitos de la aplicación. No deben verificar clases CSS exactas, estructura DOM incidental ni APIs internas sin relevancia de usuario. La starter no incorpora tests end-to-end ni persigue cobertura artificial.
 

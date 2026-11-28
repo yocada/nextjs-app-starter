@@ -57,7 +57,7 @@ tests/
   setup.ts
 ```
 
-La aplicación App Router está en `src/app`. `site-config.ts` concentra el nombre y la descripción compartidos por la landing y los metadatos. Los tests se ubican en `tests/`. No se crean carpetas vacías: añade `src/components`, `src/lib` o `public` cuando exista contenido real que lo justifique.
+La aplicación App Router está en `src/app`. `site-config.ts` define el nombre, usado por la landing y los metadatos, y la descripción de los metadatos. Los tests se ubican en `tests/`. No se crean carpetas vacías: añade `src/components`, `src/lib` o `public` cuando exista contenido real que lo justifique.
 
 ## Crear una aplicación desde la plantilla
 
