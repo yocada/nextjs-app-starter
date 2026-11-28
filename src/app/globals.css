@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  /* Sustituye estos tokens por la identidad visual definitiva de cada aplicación. */
+  --canvas: #f3f6fa;
+  --ink: #172b45;
+  --muted: #4e6179;
+  --brand: #315f91;
+  --line: rgb(23 43 69 / 14%);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-line: var(--line);
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.ambient-wash {
+  background: radial-gradient(
+    ellipse at 72% 45%,
+    color-mix(in srgb, var(--brand) 8%, transparent),
+    transparent 58%
+  );
+}
+
+.ambient-glow {
+  top: 10%;
+  right: -15rem;
+  width: min(65vw, 52rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--brand) 12%, transparent),
+    transparent 68%
+  );
+  filter: blur(1rem);
+}
